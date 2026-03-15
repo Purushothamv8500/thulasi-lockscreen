@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" id="root">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Good Morning, Thulasi 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html.day{
+  --bg-grad:linear-gradient(170deg,#FDE8EC 0%,#F9E4EA 30%,#EEE0EA 60%,#D8E8D8 100%);
+  --accent:#E8879A;--accent2:#F2A7BB;--accent-soft:#F7C5D0;--accent-pale:#FDE8EC;
+  --text:#5C3D45;--text-mid:#8B6068;--text-light:#B89098;
+  --card:#FFFAF9;--card2:#FFF5F0;
+  --card3:linear-gradient(135deg,#FFF0F3,#F5F0FF);
+  --card4:linear-gradient(135deg,#EEF5FF,#F5EEFF);
+  --sleep-color:#9B8ECA;--note-border:#F5E8EA;--tag-color:#F2A7BB;
+  --author-line:#F7C5D0;--swipe:#B89098;
+}
+html.night{
+  --bg-grad:linear-gradient(170deg,#0D0A14 0%,#130D1F 30%,#0F1520 60%,#080D14 100%);
+  --accent:#C98FAA;--accent2:#A06880;--accent-soft:rgba(180,100,130,0.35);--accent-pale:rgba(180,100,130,0.1);
+  --text:#F0E6EC;--text-mid:#C0A8B5;--text-light:#8A7080;
+  --card:rgba(255,255,255,0.05);--card2:rgba(255,255,255,0.04);
+  --card3:linear-gradient(135deg,rgba(80,40,60,0.35),rgba(50,30,80,0.3));
+  --card4:linear-gradient(135deg,rgba(20,40,80,0.35),rgba(50,20,80,0.3));
+  --sleep-color:#9B8ECA;--note-border:rgba(255,255,255,0.07);--tag-color:#C98FAA;
+  --author-line:rgba(180,100,130,0.4);--swipe:rgba(240,220,230,0.25);
+}
+html,body{width:100%;min-height:100vh;font-family:'Nunito',sans-serif;background:var(--bg-grad);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background 1.5s ease,color 0.8s ease;}
+.page{max-width:390px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:0 0 2.5rem;position:relative;}
+.petal{position:fixed;pointer-events:none;z-index:0;opacity:0;animation:fall var(--dur,8s) var(--del,0s) linear infinite;}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:0}10%{opacity:var(--pop,0.7)}90%{opacity:calc(var(--pop,0.7)*0.5)}100%{transform:translateY(110vh) rotate(360deg);opacity:0}}
+.star{position:fixed;border-radius:50%;background:#fff;pointer-events:none;animation:twinkle var(--td,3s) var(--tl,0s) ease-in-out infinite;opacity:0;transition:opacity 1s;}
+@keyframes twinkle{0%,100%{opacity:0.05}50%{opacity:var(--top,0.4)}}
+.theme-pill{position:absolute;top:1.2rem;right:1.2rem;z-index:10;background:var(--accent-pale);border:1px solid var(--accent-soft);border-radius:20px;padding:0.25rem 0.7rem;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);font-weight:600;font-family:'Nunito',sans-serif;cursor:pointer;transition:all 0.3s;}
+.header{text-align:center;padding:2.8rem 1.5rem 1rem;position:relative;z-index:1;opacity:0;animation:rise 0.7s 0.1s ease forwards;}
+.good-morning{font-family:'Nunito',sans-serif;font-weight:400;font-style:italic;font-size:1.05rem;color:var(--accent);letter-spacing:0.04em;margin-bottom:0.8rem;transition:color 0.8s;}
+.clock{font-family:'DM Serif Display',serif;font-size:5.8rem;line-height:1;color:var(--text);letter-spacing:-0.02em;transition:color 0.8s;}
+.clock-colon{color:var(--accent2);animation:blink 1s step-end infinite;transition:color 0.8s}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.date-str{font-family:'Nunito',sans-serif;font-weight:500;font-size:0.7rem;letter-spacing:0.28em;color:var(--text-mid);margin-top:0.5rem;text-transform:uppercase;transition:color 0.8s;}
+.sakura-row{margin:0.6rem 0;font-size:0.85rem;letter-spacing:0.3em;transition:opacity 0.8s;}
+html.night .sakura-row{opacity:0.3}
+.cards{display:flex;flex-direction:column;gap:0.85rem;padding:0 1.1rem;position:relative;z-index:1;opacity:0;animation:rise 0.7s 0.3s ease forwards;}
+.card{background:var(--card);border-radius:22px;padding:1.1rem 1.2rem;box-shadow:0 4px 20px rgba(0,0,0,0.08);transition:background 0.8s,box-shadow 0.8s;border:1px solid transparent;}
+html.night .card{border-color:rgba(255,255,255,0.06);box-shadow:0 4px 24px rgba(0,0,0,0.4)}
+.weather-city{font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--text-mid);font-weight:600;margin-bottom:0.6rem;transition:color 0.8s}
+.weather-main{display:flex;align-items:center;gap:0.9rem}
+.weather-emoji{font-size:2.5rem;line-height:1}
+.weather-temp{font-family:'DM Serif Display',serif;font-size:2.4rem;color:var(--text);line-height:1;transition:color 0.8s}
+.weather-desc{font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-light);margin-top:0.1rem;transition:color 0.8s}
+.weather-stats{text-align:right;font-size:0.7rem;color:var(--text-mid);line-height:2;font-weight:500;margin-left:auto;transition:color 0.8s}
+.quote-card{background:var(--card2)!important;text-align:center;position:relative}
+.quote-tag{font-size:0.58rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--tag-color);font-weight:600;margin-bottom:0.7rem;display:flex;align-items:center;justify-content:center;gap:0.5rem;transition:color 0.8s}
+.quote-text{font-family:'DM Serif Display',serif;font-size:1.05rem;font-style:italic;color:var(--text);line-height:1.55;margin-bottom:0.6rem;transition:color 0.8s}
+.quote-author{font-size:0.62rem;letter-spacing:0.18em;color:var(--text-light);text-transform:uppercase;text-decoration:line-through;text-decoration-color:var(--author-line);transition:color 0.8s,text-decoration-color 0.8s}
+.quote-refresh{position:absolute;top:0.9rem;right:1rem;background:none;border:1px solid var(--accent-soft);border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--accent);font-size:0.65rem;transition:all 0.3s;}
+.quote-refresh:hover{background:var(--accent-pale);transform:rotate(180deg)}
+.aff-card{background:var(--card3)!important;display:flex;align-items:center;gap:0.8rem}
+.aff-icon{font-size:1.4rem;flex-shrink:0}
+.aff-main{font-size:0.82rem;color:var(--text);line-height:1.4;font-weight:500;transition:color 0.8s}
+.aff-sub{font-size:0.75rem;color:var(--accent);font-style:italic;margin-top:0.15rem;transition:color 0.8s}
+.note-label{font-size:0.58rem;letter-spacing:0.25em;color:var(--tag-color);font-weight:600;text-transform:uppercase;margin-bottom:0.5rem;transition:color 0.8s}
+.note-ta{width:100%;background:none;border:none;outline:none;resize:none;font-family:'Nunito',sans-serif;font-size:0.82rem;color:var(--text);line-height:1.65;min-height:55px;caret-color:var(--accent);transition:color 0.8s;}
+.note-ta::placeholder{color:var(--text-light);font-style:italic}
+.note-footer{display:flex;align-items:center;justify-content:space-between;margin-top:0.4rem;border-top:1px solid var(--note-border);padding-top:0.5rem;transition:border-color 0.8s}
+.note-save{background:none;border:1px solid var(--accent-soft);border-radius:20px;padding:0.25rem 0.8rem;color:var(--accent);font-family:'Nunito',sans-serif;font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;font-weight:600;transition:all 0.25s;}
+.note-save:hover{background:var(--accent-pale)}
+.note-saved{font-size:0.62rem;color:#9DC89D;font-style:italic;display:none}
+.sleep-card{background:var(--card4)!important;}
+.sleep-label{font-size:0.58rem;letter-spacing:0.25em;color:var(--sleep-color);font-weight:600;text-transform:uppercase;margin-bottom:0.7rem;transition:color 0.8s}
+.sleep-left{display:flex;align-items:center;gap:0.6rem}
+.sleep-moon{font-size:1.6rem}
+.sleep-info-text{font-size:0.8rem;color:var(--text);font-weight:500;transition:color 0.8s}
+.sleep-sub{font-size:0.65rem;color:var(--text-light);margin-top:0.1rem;transition:color 0.8s}
+.sleep-btns{display:flex;gap:0.4rem;margin-top:0.8rem}
+.sleep-btn{flex:1;padding:0.35rem 0.2rem;background:rgba(255,255,255,0.15);border:1px solid rgba(180,160,220,0.25);border-radius:20px;color:var(--text-mid);font-family:'Nunito',sans-serif;font-size:0.62rem;font-weight:600;cursor:pointer;transition:all 0.25s;}
+.sleep-btn.active{background:rgba(180,160,220,0.25);border-color:#B8A8E8;color:#7B6AAA}
+html.night .sleep-btn.active{background:rgba(180,160,220,0.2);color:#C8B8F0}
+.swipe-bar{text-align:center;margin-top:1.5rem;font-size:0.6rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--swipe);font-weight:500;position:relative;z-index:1;opacity:0;animation:rise 0.7s 0.6s ease forwards;transition:color 0.8s;}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div class="page">
+  <button class="theme-pill" id="themePill" onclick="toggleTheme()">☀️ Day</button>
+  <div class="header">
+    <div class="good-morning" id="greet">good morning, thulasi 🌸</div>
+    <div class="clock"><span id="hh">09</span><span class="clock-colon">:</span><span id="mm">34</span></div>
+    <div class="date-str" id="dateStr">Sunday, March 15</div>
+    <div class="sakura-row">🌸 &nbsp; 🌸 &nbsp; 🌸</div>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="weather-city">Bangalore 🌸</div>
+      <div class="weather-main">
+        <div class="weather-emoji" id="wIcon">⛅</div>
+        <div>
+          <div class="weather-temp" id="wTemp">27°</div>
+          <div class="weather-desc" id="wDesc">Partly Cloudy</div>
+        </div>
+        <div class="weather-stats" id="wStats">💧 68%<br>🍃 12 km/h<br>🌡 feels 29°</div>
+      </div>
+    </div>
+    <div class="card quote-card">
+      <button class="quote-refresh" id="qRefresh">↻</button>
+      <div class="quote-tag">✦ &nbsp; a little note for you &nbsp; 🌸</div>
+      <div class="quote-text" id="qText">"Bloom where you are planted."</div>
+      <div class="quote-author" id="qAuthor">— Mary Engelbreit</div>
+    </div>
+    <div class="card aff-card">
+      <div class="aff-icon" id="affIcon">💌</div>
+      <div>
+        <div class="aff-main" id="affMain">today is going to be beautiful,</div>
+        <div class="aff-sub" id="affSub">you've got this, thulasi ✨</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="note-label">🌷 &nbsp; my little note</div>
+      <textarea class="note-ta" id="noteTa" placeholder="write something sweet for yourself…" rows="2"></textarea>
+      <div class="note-footer">
+        <button class="note-save" id="noteSaveBtn">save 🌸</button>
+        <div class="note-saved" id="noteSaved">saved with love ✦</div>
+      </div>
+    </div>
+    <div class="card sleep-card">
+      <div class="sleep-label">🌙 &nbsp; sleep reminder</div>
+      <div class="sleep-left">
+        <div class="sleep-moon">🌛</div>
+        <div>
+          <div class="sleep-info-text" id="sleepText">Bedtime at 11 PM</div>
+          <div class="sleep-sub" id="sleepSub">8 hrs · wake at 7:00 AM</div>
+        </div>
+      </div>
+      <div class="sleep-btns">
+        <button class="sleep-btn" id="s10" onclick="setSleep(10)">10 PM</button>
+        <button class="sleep-btn active" id="s11" onclick="setSleep(11)">11 PM</button>
+        <button class="sleep-btn" id="s12" onclick="setSleep(12)">12 AM</button>
+      </div>
+    </div>
+  </div>
+  <div class="swipe-bar">✦ &nbsp; swipe to unlock &nbsp; ✦</div>
+</div>
+<script>
+const root=document.getElementById('root');
+const pill=document.getElementById('themePill');
+let manualOverride=false;
+function isNight(){const h=new Date().getHours();return h>=20||h<6;}
+function applyTheme(night){
+  root.className=night?'night':'day';
+  pill.textContent=night?'🌙 Night':'☀️ Day';
+  starsWrap.style.opacity=night?'1':'0';
+  petals.forEach(p=>p.style.setProperty('--pop',night?'0.25':'0.75'));
+}
+function toggleTheme(){manualOverride=true;applyTheme(root.className==='day');}
+function autoTheme(){if(!manualOverride)applyTheme(isNight());}
+autoTheme();setInterval(()=>{if(!manualOverride)autoTheme();},60000);
+const starsWrap=document.createElement('div');
+starsWrap.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:0;transition:opacity 1.5s ease;opacity:0;';
+document.body.appendChild(starsWrap);
+for(let i=0;i<55;i++){
+  const s=document.createElement('div');s.className='star';
+  const sz=(Math.random()*1.5+0.5).toFixed(1);
+  s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--td:${(Math.random()*4+2).toFixed(1)}s;--tl:${(Math.random()*5).toFixed(1)}s;--top:${(Math.random()*0.5+0.15).toFixed(2)}`;
+  starsWrap.appendChild(s);
+}
+const petals=[];
+const pe=['🌸','🌺','🌷'];
+for(let i=0;i<12;i++){
+  const p=document.createElement('div');p.className='petal';
+  p.textContent=pe[i%3];
+  p.style.cssText=`left:${Math.random()*100}%;top:-30px;font-size:${(Math.random()*0.6+0.7).toFixed(1)}rem;--dur:${(Math.random()*7+6).toFixed(1)}s;--del:${(Math.random()*8).toFixed(1)}s;--pop:0.75`;
+  document.body.appendChild(p);petals.push(p);
+}
+function tick(){
+  const n=new Date(),h=n.getHours(),m=n.getMinutes();
+  document.getElementById('hh').textContent=String(h%12||12).padStart(2,'0');
+  document.getElementById('mm').textContent=String(m).padStart(2,'0');
+  const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const mons=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('dateStr').textContent=`${days[n.getDay()]}, ${mons[n.getMonth()]} ${n.getDate()}`;
+  const g=h<5?'still up, thulasi 🌙':h<12?'good morning, thulasi 🌸':h<17?'good afternoon, thulasi ☀️':h<20?'good evening, thulasi 🌇':'good night, thulasi 🌙';
+  document.getElementById('greet').textContent=g;
+  document.getElementById('affIcon').textContent=isNight()?'🌙':'💌';
+}
+tick();setInterval(tick,1000);
+const quotes=[
+  {t:'"Bloom where you are planted."',a:'— Mary Engelbreit'},
+  {t:'"You are enough, a thousand times enough."',a:'— Atticus'},
+  {t:'"She believed she could, so she did."',a:'— R.S. Grey'},
+  {t:'"Be your own kind of beautiful."',a:'— Unknown'},
+  {t:'"In a world full of roses, be a wildflower."',a:'— Unknown'},
+  {t:'"You are the whole garden, not just one flower."',a:'— Unknown'},
+  {t:'"She is clothed in strength and dignity."',a:'— Proverbs 31:25'},
+  {t:'"Rest is not laziness. It is an act of self-love."',a:'— Unknown'},
+  {t:'"The moon loves you. Sleep well, dear soul."',a:'— Unknown'},
+];
+let qi=new Date().getDay()%quotes.length;
+function showQ(){document.getElementById('qText').textContent=quotes[qi].t;document.getElementById('qAuthor').textContent=quotes[qi].a;}
+showQ();
+document.getElementById('qRefresh').addEventListener('click',()=>{qi=(qi+1)%quotes.length;showQ();});
+const dayAffs=[
+  ['today is going to be beautiful,','you\'ve got this, thulasi ✨'],
+  ['the world is better with you in it,','keep shining, thulasi 🌟'],
+  ['you are loved more than you know,','today is your day, thulasi 🌸'],
+  ['your smile can change someone\'s world,','be that light, thulasi 💛'],
+];
+const nightAffs=[
+  ['you worked hard today,','rest now, you deserve it, thulasi 🌙'],
+  ['let go of today\'s worries,','tomorrow is a fresh page, thulasi ✨'],
+  ['the stars are watching over you,','sleep peacefully, thulasi 🌠'],
+  ['you did enough today,','you are enough, thulasi 💜'],
+];
+function setAff(){
+  const arr=isNight()?nightAffs:dayAffs;
+  const a=arr[new Date().getDay()%arr.length];
+  document.getElementById('affMain').textContent=a[0];
+  document.getElementById('affSub').textContent=a[1];
+}
+setAff();setInterval(setAff,60000);
+try{const sv=localStorage.getItem('thulasi_note');if(sv)document.getElementById('noteTa').value=sv;}catch(e){}
+document.getElementById('noteSaveBtn').addEventListener('click',()=>{
+  try{localStorage.setItem('thulasi_note',document.getElementById('noteTa').value);}catch(e){}
+  const s=document.getElementById('noteSaved');s.style.display='block';setTimeout(()=>s.style.display='none',2000);
+});
+function setSleep(h){
+  [10,11,12].forEach(x=>document.getElementById('s'+x).classList.remove('active'));
+  document.getElementById('s'+h).classList.add('active');
+  const map={10:['10 PM','9 hrs','7:00 AM'],11:['11 PM','8 hrs','7:00 AM'],12:['12 AM','8 hrs','8:00 AM']};
+  const v=map[h];
+  document.getElementById('sleepText').textContent=`Bedtime at ${v[0]}`;
+  document.getElementById('sleepSub').textContent=`${v[1]} · wake at ${v[2]}`;
+}
+const hr=new Date().getHours();
+let wi='⛅',wd='Partly Cloudy',wt=27,wf=29;
+if(hr>=6&&hr<11){wi='🌤';wd='Partly Cloudy';wt=24;wf=25;}
+else if(hr>=11&&hr<16){wi='☀️';wd='Sunny & warm';wt=32;wf=34;}
+else if(hr>=16&&hr<19){wi='🌇';wd='Clear Evening';wt=29;wf=30;}
+else{wi='🌙';wd='Clear Night';wt=24;wf=24;}
+document.getElementById('wIcon').textContent=wi;
+document.getElementById('wDesc').textContent=wd;
+document.getElementById('wTemp').textContent=`${wt}°`;
+document.getElementById('wStats').innerHTML=`💧 68%<br>🍃 12 km/h<br>🌡 feels ${wf}°`;
+applyTheme(isNight());
+</script>
+</body>
+</html>
